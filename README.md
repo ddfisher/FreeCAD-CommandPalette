@@ -1,7 +1,12 @@
 # ComandPalette Addon
 Command Palette is a FreeCAD macro for quickly searching and executing menu actions.
 
+This is a continuation of the [CommandPalette](https://github.com/ddfisher/CommandPalette) addon by [ddfisher](https://github.com/ddfisher).
+
 ![CommandPalette](screenshot.png)
+
+Search among available menu actions, showing (_from left to right_) the menu item, menu path and keyboard shortcut (_if
+available_).
 
 ## Basic Operation
 - Add the CommandPalette macro to a global toolbar, then add a keyboard shortcut. (`Shift-Space` or `Ctrl-Space` recommended.)
@@ -14,9 +19,10 @@ Command Palette is a FreeCAD macro for quickly searching and executing menu acti
 - Keyboard shortcuts and additional details are displayed in the hover tooltip when you mouse over an action.
 - Currently, disabled menu items are not displayed.
 
-## Developer
+## Developers
 
-Day Fisher ([@ddfisher](https://github.com/ddfisher))
+- Day Fisher ([@ddfisher](https://github.com/ddfisher))
+- Michael Dahl-Kofoed ([@micdah](https://github.com/micdah))
 
 ## License
 
