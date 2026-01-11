@@ -5,16 +5,16 @@
 
   <description>Quickly search and execute menu actions.</description>
 
-  <maintainer email="cad@ddfisher.com">Day Fisher</maintainer>
+  <maintainer email="michael@dahl.photo">Michael Dahl-Kofoed</maintainer>
 
   <license file="LICENSE">"LGPL-2.1-or-later"</license>
 
-  <version>2023.6.30</version>
+  <version>2026.1.11</version>
 
-  <date>2023-6-30</date>
+  <date>2026-1-11</date>
 
-  <url branch="release" type="repository">https://github.com/ddfisher/FreeCAD-CommandPalette</url>
-  <url type="readme">https://github.com/ddfisher/FreeCAD-CommandPalette/blob/release/README.md</url>
+  <url branch="release" type="repository">https://github.com/micdah/FreeCAD-CommandPalette</url>
+  <url type="readme">https://github.com/micdah/FreeCAD-CommandPalette/blob/release/README.md</url>
 
   <content>
     <macro>
