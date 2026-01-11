@@ -266,6 +266,5 @@ class CommandPalette:
         self.dialog.hide()
         item.runTrigger()
 
-
-palette = CommandPalette()
-palette.activate()
+if __name__ == "__main__":
+    CommandPalette().activate()
