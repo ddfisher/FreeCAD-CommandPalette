@@ -15,10 +15,12 @@
 # shortcut(): shortcut keys for that action as a QKeySequence.
 # trigger(): invoke that action.
 
-from PySide import QtGui, QtCore
+from PySide.QtGui import *
+from PySide.QtCore import *
 
-def log(str:str) -> None:
+def log(str: str) -> None:
     FreeCAD.Console.PrintMessage(str + "\n")
+
 
 def enumerateActions(menu, path=[]):
     actionList = []
@@ -30,6 +32,7 @@ def enumerateActions(menu, path=[]):
         else:
             actionList.append((action, path))
     return actionList
+
 
 def getMenuItems():
     def convertAction(action, path):
@@ -47,24 +50,25 @@ def getMenuItems():
     mw = Gui.getMainWindow()
     menuBar = mw.menuBar()
     return [item for item in
-        [convertAction(action, path) for action, path in enumerateActions(menuBar) if action is not None]
-        if item is not None]
+            [convertAction(action, path) for action, path in enumerateActions(menuBar) if action is not None]
+            if item is not None]
 
-class PaletteDialog(QtGui.QDialog):
+
+class PaletteDialog(QDialog):
     def __init__(self, parent):
         super().__init__(parent)
         self.installEventFilter(self)
 
     def eventFilter(self, obj, event):
         # Hide the palette if it ever loses focus.
-        if event.type() == QtCore.QEvent.WindowDeactivate:
+        if event.type() == QEvent.WindowDeactivate:
             self.hide()
             return True
         return False
 
 
-class PaletteLineEdit(QtGui.QLineEdit):
-    keyMappings: dict[QtCore.QKeyCombination, any] = {}
+class PaletteLineEdit(QLineEdit):
+    keyMappings: dict[QKeyCombination, any] = {}
 
     def keyPressEvent(self, event):
         keyFn = self.keyMappings.get(event.keyCombination())
@@ -77,64 +81,65 @@ class PaletteLineEdit(QtGui.QLineEdit):
     def setMappings(self, keyMappings):
         self.keyMappings = keyMappings
 
-class PaletteListWidgetItem(QtGui.QListWidgetItem):
-    _searchText:str = None
-    _trigger = None
-    _widget: QtGui.QWidget = None
-    _actionText: str = None
-    _actionLabel: QtGui.QLabel = None
-    _pathText: str = None
-    _pathLabel: QtGui.QLabel = None
 
-    def __init__(self, action: QtGui.QAction, path: list[str]):
+class PaletteListWidgetItem(QListWidgetItem):
+    _searchText: str = None
+    _trigger = None
+    _widget: QWidget = None
+    _actionText: str = None
+    _actionLabel: QLabel = None
+    _pathText: str = None
+    _pathLabel: QLabel = None
+
+    def __init__(self, action: QAction, path: list[str]):
         super(PaletteListWidgetItem, self).__init__()
 
         # Icon
         icon = action.icon()
         if icon.isNull():
             # Add transparent
-            icon = QtGui.QIcon()
-            pixmap = QtGui.QPixmap(QtCore.QSize(32,32))
-            pixmap.fill(QtGui.QColorConstants.Transparent)
+            icon = QIcon()
+            pixmap = QPixmap(QSize(32, 32))
+            pixmap.fill(QColorConstants.Transparent)
             icon.addPixmap(pixmap)
         self.setIcon(icon)
 
         # Create content
-        layout = QtGui.QHBoxLayout()
+        layout = QHBoxLayout()
         layout.setContentsMargins(5, 0, 5, 0)
 
         # Add action text
         actionText = action.text().replace('&', '')
         self._actionText = actionText.casefold()
-        self._actionLabel = QtGui.QLabel(f"<span style=\"font-weight: 600; font-size: 16pt;\">{actionText}</span>")
+        self._actionLabel = QLabel(f"<span style=\"font-weight: 600; font-size: 16pt;\">{actionText}</span>")
         layout.addWidget(self._actionLabel, 6)
 
         # Add path text
         pathText = "->".join(path).replace('&', '')
         self._pathText = pathText.casefold()
-        self._pathLabel = QtGui.QLabel(f"<span style=\"font-weight: 200; font-size: 12pt;\">{pathText}</span>")
+        self._pathLabel = QLabel(f"<span style=\"font-weight: 200; font-size: 12pt;\">{pathText}</span>")
         layout.addWidget(self._pathLabel, 4)
 
         # Add shortcut
         shortcut = action.shortcut()
-        shortcutText = f"<span style=\"font-weight: 400; font-size: 12pt;\">{shortcut.toString(QtGui.QKeySequence.SequenceFormat.NativeText)}</span>" if not shortcut.isEmpty() else ""
-        shortcutLabel = QtGui.QLabel(shortcutText)
+        shortcutText = f"<span style=\"font-weight: 400; font-size: 12pt;\">{shortcut.toString(QKeySequence.SequenceFormat.NativeText)}</span>" if not shortcut.isEmpty() else ""
+        shortcutLabel = QLabel(shortcutText)
         layout.addWidget(shortcutLabel, 1)
 
         # Outer vertical layout
-        vLayout = QtGui.QVBoxLayout()
+        vLayout = QVBoxLayout()
         vLayout.addLayout(layout)
 
         # Add tooltip under action details
-        tooltipLabel = QtGui.QLabel(action.toolTip())
+        tooltipLabel = QLabel(action.toolTip())
         vLayout.addWidget(tooltipLabel)
 
-        widget = QtGui.QWidget()
+        widget = QWidget()
         widget.setLayout(vLayout)
 
-        self.setSizeHint(QtCore.QSize(0, 60))
+        self.setSizeHint(QSize(0, 60))
         self.setToolTip(action.toolTip())
-        self._searchText = f"{self._actionText} {self._pathText}" # Use action and path for search
+        self._searchText = f"{self._actionText} {self._pathText}"  # Use action and path for search
         self._trigger = action.trigger
         self._widget = widget
 
@@ -160,7 +165,7 @@ class PaletteListWidgetItem(QtGui.QListWidgetItem):
 
         return match
 
-    def __selectMatchedText(self, text: str, label: QtGui.QLabel, terms: list[str]) -> None:
+    def __selectMatchedText(self, text: str, label: QLabel, terms: list[str]) -> None:
         start = None
         end = None
         for term in terms:
@@ -174,40 +179,41 @@ class PaletteListWidgetItem(QtGui.QListWidgetItem):
                     else:
                         end = index + len(term)
 
-        label.setSelection(start or 0, 0 if end == None else end-start)
+        label.setSelection(start or 0, 0 if end == None else end - start)
+
 
 class CommandPalette:
     MIN_DIALOG_WIDTH = 700
     MIN_DIALOG_HEIGHT = 400
+
     def activate(self):
         items = getMenuItems()
         dialog = PaletteDialog(Gui.getMainWindow())
         dialog.setObjectName("CommandPalette")
         dialog.setMinimumWidth(self.MIN_DIALOG_WIDTH)
         dialog.setMinimumHeight(self.MIN_DIALOG_HEIGHT)
-        dialog.setWindowFlags(dialog.windowFlags() | QtCore.Qt.FramelessWindowHint)
+        dialog.setWindowFlags(dialog.windowFlags() | Qt.FramelessWindowHint)
 
-
-        vbox = QtGui.QVBoxLayout(dialog)
+        vbox = QVBoxLayout(dialog)
 
         searchBar = PaletteLineEdit()
         searchBar.textChanged.connect(self.textChanged)
         searchBar.returnPressed.connect(self.returnPressed)
         searchBar.setMappings({
             # Up / down
-            QtCore.QKeyCombination(QtCore.Qt.Key.Key_Down): self.downPressed,
-            QtCore.QKeyCombination(QtCore.Qt.Key.Key_Up): self.upPressed,
-            QtCore.QKeyCombination(QtCore.Qt.KeyboardModifier.KeypadModifier, QtCore.Qt.Key.Key_Down): self.downPressed,
-            QtCore.QKeyCombination(QtCore.Qt.KeyboardModifier.KeypadModifier, QtCore.Qt.Key.Key_Up): self.upPressed,
+            QKeyCombination(Qt.Key.Key_Down): self.downPressed,
+            QKeyCombination(Qt.Key.Key_Up): self.upPressed,
+            QKeyCombination(Qt.KeyboardModifier.KeypadModifier, Qt.Key.Key_Down): self.downPressed,
+            QKeyCombination(Qt.KeyboardModifier.KeypadModifier, Qt.Key.Key_Up): self.upPressed,
             # C-N, C-P (Vim)
-            QtCore.QKeyCombination(QtCore.Qt.KeyboardModifier.MetaModifier, QtCore.Qt.Key.Key_N): self.downPressed,
-            QtCore.QKeyCombination(QtCore.Qt.KeyboardModifier.MetaModifier, QtCore.Qt.Key.Key_P): self.upPressed,
-            QtCore.QKeyCombination(QtCore.Qt.KeyboardModifier.ControlModifier, QtCore.Qt.Key.Key_N): self.downPressed,
-            QtCore.QKeyCombination(QtCore.Qt.KeyboardModifier.ControlModifier, QtCore.Qt.Key.Key_P): self.upPressed,
+            QKeyCombination(Qt.KeyboardModifier.MetaModifier, Qt.Key.Key_N): self.downPressed,
+            QKeyCombination(Qt.KeyboardModifier.MetaModifier, Qt.Key.Key_P): self.upPressed,
+            QKeyCombination(Qt.KeyboardModifier.ControlModifier, Qt.Key.Key_N): self.downPressed,
+            QKeyCombination(Qt.KeyboardModifier.ControlModifier, Qt.Key.Key_P): self.upPressed,
         })
         vbox.addWidget(searchBar)
 
-        commandList = QtGui.QListWidget()
+        commandList = QListWidget()
         vbox.addWidget(commandList)
 
         for item in items:
@@ -221,7 +227,6 @@ class CommandPalette:
 
         self.commandList = commandList
         self.dialog = dialog  # prevent dialog from being garbage collected
-
 
     def textChanged(self, newText):
         terms = newText.casefold().split()
