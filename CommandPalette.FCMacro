@@ -193,6 +193,7 @@ class CommandPalette:
         dialog.setMinimumWidth(self.MIN_DIALOG_WIDTH)
         dialog.setMinimumHeight(self.MIN_DIALOG_HEIGHT)
         dialog.setWindowFlags(dialog.windowFlags() | Qt.FramelessWindowHint)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         vbox = QVBoxLayout(dialog)
 
