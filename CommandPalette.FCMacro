@@ -62,7 +62,7 @@ class PaletteDialog(QDialog):
     def eventFilter(self, obj, event):
         # Hide the palette if it ever loses focus.
         if event.type() == QEvent.WindowDeactivate:
-            self.hide()
+            self.close()
             return True
         return False
 
@@ -243,7 +243,7 @@ class CommandPalette:
         # Run the selected action.
         currentItem = self.commandList.currentItem()
         if currentItem is not None:
-            self.dialog.hide()
+            self.dialog.close()
             currentItem.runTrigger()
 
     def downPressed(self):
@@ -263,7 +263,7 @@ class CommandPalette:
                 return
 
     def itemClicked(self, item):
-        self.dialog.hide()
+        self.dialog.close()
         item.runTrigger()
 
 if __name__ == "__main__":
