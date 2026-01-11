@@ -67,7 +67,6 @@ class PaletteLineEdit(QtGui.QLineEdit):
     keyMappings: dict[QtCore.QKeyCombination, any] = {}
 
     def keyPressEvent(self, event):
-        log(f"Looking for key combinations for {event.keyCombination()}")
         keyFn = self.keyMappings.get(event.keyCombination())
         if keyFn is not None:
             keyFn()
